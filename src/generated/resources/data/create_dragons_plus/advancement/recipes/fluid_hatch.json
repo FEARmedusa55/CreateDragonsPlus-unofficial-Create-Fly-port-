@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_dragons_plus:crafting/fluid_hatch"
+        "recipes": "create_dragons_plus:crafting/fluid_hatch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

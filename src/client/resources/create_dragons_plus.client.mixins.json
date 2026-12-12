@@ -5,7 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "create.AirFlowParticleMixin",
-    "minecraft.CameraMixin"
+    "minecraft.CameraMixin",
+    "ponder.PonderIndexMixin",
+    "ponder.PonderTagScreenMixin",
+    "ponder.PonderUIAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

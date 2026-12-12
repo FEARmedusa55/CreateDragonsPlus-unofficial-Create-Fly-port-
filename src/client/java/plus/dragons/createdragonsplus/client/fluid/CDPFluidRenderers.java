@@ -18,6 +18,7 @@
 
 package plus.dragons.createdragonsplus.client.fluid;
 
+import net.minecraft.util.ARGB;
 import com.zurrtum.create.client.AllFluidConfigs;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -77,8 +78,8 @@ public final class CDPFluidRenderers {
                 tint);
         FluidRenderingRegistry.register(source, flowing, model);
 
-        AllFluidConfigs.FOG_COLOR.put(source, fogColor);
-        AllFluidConfigs.FOG_COLOR.put(flowing, fogColor);
+        AllFluidConfigs.FOG_COLOR.put(source, ARGB.vector3fFromRGB24(fogColor));
+        AllFluidConfigs.FOG_COLOR.put(flowing, ARGB.vector3fFromRGB24(fogColor));
         AllFluidConfigs.FOG_DISTANCE.put(source, fogDistance::get);
         AllFluidConfigs.FOG_DISTANCE.put(flowing, fogDistance::get);
         if (tintColor != null) {

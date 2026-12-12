@@ -25,9 +25,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(RecipeManager.class)
 public interface RecipeManagerAccessor {
+    @org.spongepowered.asm.mixin.Mutable
     @Accessor("recipes")
     RecipeMap createDragonsPlus$getRecipes();
 
+    @org.spongepowered.asm.mixin.Mutable
     @Accessor("recipes")
     void createDragonsPlus$setRecipes(RecipeMap recipes);
 }

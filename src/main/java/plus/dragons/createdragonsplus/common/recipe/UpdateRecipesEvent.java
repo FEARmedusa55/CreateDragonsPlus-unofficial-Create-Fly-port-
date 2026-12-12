@@ -21,6 +21,15 @@ package plus.dragons.createdragonsplus.common.recipe;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderOwner;
+import net.minecraft.core.HolderSet;
+import net.minecraft.tags.TagKey;
+import plus.dragons.createdragonsplus.mixin.minecraft.HolderReferenceInvoker;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.core.registries.Registries;
@@ -87,9 +96,45 @@ public final class UpdateRecipesEvent {
     public static void fire(RecipeManager recipeManager) {
         UpdateRecipesEvent event = new UpdateRecipesEvent(recipeManager);
         EVENT.invoker().updateRecipes(event);
-        ((RecipeManagerAccessor) recipeManager).createDragonsPlus$setRecipes(RecipeMap.create(event.recipes.values()));
+        ((RecipeManagerAccessor) recipeManager).createDragonsPlus$setRecipes(event.buildRecipeMap());
         CreateDragonsPlus.LOGGER.debug(
                 "Updated RecipeMap with {} additions and {} removals", event.added, event.removed);
+    }
+
+    /**
+     * Rebuilds through {@link RecipeMap#create} so that other mods' hooks on it (Fabric recipe
+     * sync among them) still run.
+     */
+    @SuppressWarnings("unchecked")
+    private RecipeMap buildRecipeMap() {
+        HolderOwner<Recipe<?>> owner = new HolderOwner<>() {};
+        List<Holder.Reference<Recipe<?>>> references = new ArrayList<>(recipes.size());
+        recipes.forEach((key, holder) -> {
+            Holder.Reference<Recipe<?>> reference = Holder.Reference.createStandAlone(owner, key);
+            ((HolderReferenceInvoker<Recipe<?>>) (Object) reference).createDragonsPlus$bindValue(holder.value());
+            references.add(reference);
+        });
+        return RecipeMap.create(new HolderLookup<Recipe<?>>() {
+            @Override
+            public Stream<Holder.Reference<Recipe<?>>> listElements() {
+                return references.stream();
+            }
+
+            @Override
+            public Stream<HolderSet.Named<Recipe<?>>> listTags() {
+                return Stream.empty();
+            }
+
+            @Override
+            public Optional<Holder.Reference<Recipe<?>>> get(ResourceKey<Recipe<?>> key) {
+                return references.stream().filter(reference -> reference.key().equals(key)).findFirst();
+            }
+
+            @Override
+            public Optional<HolderSet.Named<Recipe<?>>> get(TagKey<Recipe<?>> tag) {
+                return Optional.empty();
+            }
+        });
     }
 
     @FunctionalInterface

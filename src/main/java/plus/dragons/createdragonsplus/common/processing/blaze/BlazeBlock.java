@@ -18,7 +18,6 @@
 
 package plus.dragons.createdragonsplus.common.processing.blaze;
 
-import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -49,9 +48,6 @@ public abstract class BlazeBlock<T extends BlazeBlockEntity> extends HorizontalD
         super(properties);
         registerDefaultState(defaultBlockState().setValue(HEAT_LEVEL, HeatLevel.SMOULDERING));
     }
-
-    @Override
-    protected abstract MapCodec<? extends BlazeBlock<T>> codec();
 
     @Override
     protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {

@@ -47,7 +47,8 @@ import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -210,7 +211,7 @@ public final class ColoringFanProcessingType implements FanProcessingType {
         if (entity instanceof LivingEntity living && advanceColoringProgress(living)) {
             applyColoringImmediately(living, level);
         }
-        if (entity instanceof EnderMan || entity.getType() == EntityType.SNOW_GOLEM || entity.getType() == EntityType.BLAZE) {
+        if (entity instanceof Enderman || entity.getType() == EntityTypes.SNOW_GOLEM || entity.getType() == EntityTypes.BLAZE) {
             entity.hurtServer((ServerLevel) level, entity.damageSources().drown(), 2);
         }
         if (entity.isOnFire()) {

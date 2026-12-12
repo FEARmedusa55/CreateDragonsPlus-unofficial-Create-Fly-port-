@@ -19,6 +19,7 @@
     "minecraft.LiquidBlockMixin",
     "minecraft.PointedDripstoneBlockMixin",
     "minecraft.RecipeManagerAccessor",
+    "minecraft.HolderReferenceInvoker",
     "minecraft.ReloadableServerResourcesMixin",
     "minecraft.ServerStatsCounterMixin"
   ],

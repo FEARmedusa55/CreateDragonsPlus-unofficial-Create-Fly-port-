@@ -1,4 +1,8 @@
 {
+  "create_dragons_plus.ponder.group.position": "%s / %s",
+  "create_dragons_plus.ponder.group.scroll": "Scroll to select an entry",
+  "create_dragons_plus.ponder.group.open": "Left-click to ponder this entry",
+  "create_dragons_plus.ponder.group.no_scene": "No Ponder scene for this entry",
   "block.create_dragons_plus.black_dye": "Black Dye",
   "block.create_dragons_plus.blue_dye": "Blue Dye",
   "block.create_dragons_plus.brown_dye": "Brown Dye",

@@ -1,3 +1,17 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work (code changes, data conversion and test runs) was done by **Claude**, an AI model by
+> Anthropic, directed by the owner of this repository. Treat the code as AI-written: it has not had a
+> line-by-line human review.
+>
+> It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
+>
+> - **Started from:** [MarbleGateKeeper/CreateDragonsPlus-Fly](https://github.com/MarbleGateKeeper/CreateDragonsPlus-Fly) (Minecraft 26.1.2), a port of [DragonsPlusMinecraft/CreateDragonsPlus](https://github.com/DragonsPlusMinecraft/CreateDragonsPlus)
+> - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; added the grouped Ponder cards from upstream 1.11.9, drawn without the cross-fade
+> - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
+> - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
+> - **Modified:** December 2026
+
 # Create: Dragons Plus — Create-Fly
 
 Create: Dragons Plus is a shared library for DragonsPlusMinecraft Create add-ons. This fork targets **Minecraft 26.1.2**, **Fabric**, and [Create-Fly](https://modrinth.com/mod/create-fly) `6.0.9-4`.

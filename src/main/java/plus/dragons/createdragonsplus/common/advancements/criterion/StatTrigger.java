@@ -18,74 +18,25 @@
 
 package plus.dragons.createdragonsplus.common.advancements.criterion;
 
+import java.util.Optional;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.advancements.CriterionTriggerInstance;
-import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import plus.dragons.createdragonsplus.common.registry.CDPCriterions;
 import plus.dragons.createdragonsplus.util.CDPCodecs;
 
 /** Criterion trigger evaluated after a server player's statistic value changes. */
-public final class StatTrigger implements CriterionTrigger<StatTrigger.Instance> {
-    private final Map<PlayerAdvancements, Map<Stat<?>, Set<Listener<Instance>>>> listeners = new IdentityHashMap<>();
-
+public final class StatTrigger extends SimpleCriterionTrigger<StatTrigger.Instance> {
     public void trigger(ServerPlayer player, Stat<?> stat, int value) {
-        Map<Stat<?>, Set<Listener<Instance>>> byStat = listeners.get(player.getAdvancements());
-        if (byStat == null) {
-            return;
-        }
-        Set<Listener<Instance>> active = byStat.get(stat);
-        if (active == null) {
-            return;
-        }
-        for (Listener<Instance> listener : Set.copyOf(active)) {
-            if (listener.trigger().bounds().matches(value)) {
-                listener.run(player.getAdvancements());
-            }
-        }
-    }
-
-    @Override
-    public void addPlayerListener(PlayerAdvancements advancements, Listener<Instance> listener) {
-        listeners.computeIfAbsent(advancements, ignored -> new HashMap<>())
-                .computeIfAbsent(listener.trigger().stat(), ignored -> new LinkedHashSet<>())
-                .add(listener);
-    }
-
-    @Override
-    public void removePlayerListener(PlayerAdvancements advancements, Listener<Instance> listener) {
-        Map<Stat<?>, Set<Listener<Instance>>> byStat = listeners.get(advancements);
-        if (byStat == null) {
-            return;
-        }
-        Set<Listener<Instance>> active = byStat.get(listener.trigger().stat());
-        if (active != null) {
-            active.remove(listener);
-            if (active.isEmpty()) {
-                byStat.remove(listener.trigger().stat());
-            }
-        }
-        if (byStat.isEmpty()) {
-            listeners.remove(advancements);
-        }
-    }
-
-    @Override
-    public void removePlayerListeners(PlayerAdvancements advancements) {
-        listeners.remove(advancements);
+        trigger(player, instance -> instance.stat().equals(stat) && instance.bounds().matches(value));
     }
 
     @Override
@@ -93,7 +44,7 @@ public final class StatTrigger implements CriterionTrigger<StatTrigger.Instance>
         return Instance.CODEC;
     }
 
-    public record Instance(Stat<?> stat, MinMaxBounds.Ints bounds) implements CriterionTriggerInstance {
+    public record Instance(Stat<?> stat, MinMaxBounds.Ints bounds) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<Instance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 CDPCodecs.STAT.forGetter(Instance::stat),
                 MinMaxBounds.Ints.CODEC.fieldOf("bounds").forGetter(Instance::bounds))
@@ -108,6 +59,8 @@ public final class StatTrigger implements CriterionTrigger<StatTrigger.Instance>
         }
 
         @Override
-        public void validate(ValidationContextSource context) {}
+        public Optional<Holder<LootItemCondition>> player() {
+            return Optional.empty();
+        }
     }
 }

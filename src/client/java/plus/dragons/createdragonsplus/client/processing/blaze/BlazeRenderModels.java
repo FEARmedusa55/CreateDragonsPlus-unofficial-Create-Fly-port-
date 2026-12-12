@@ -73,9 +73,7 @@ public final class BlazeRenderModels {
                     .light(LightCoordsUtil.FULL_BRIGHT)
                     .extractRenderState();
             data.hatScale = false;
-            data.hatAngle = data.horizontalAngle == null
-                    ? new org.joml.Quaternionf().setAngleAxis(Mth.PI, 0, 1, 0)
-                    : new org.joml.Quaternionf(data.horizontalAngle).rotateY(Mth.PI);
+            data.hatRadians = data.yRadians + Mth.PI;
         }
     }
 }

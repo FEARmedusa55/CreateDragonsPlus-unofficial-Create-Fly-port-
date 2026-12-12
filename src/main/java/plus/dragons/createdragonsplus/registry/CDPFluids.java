@@ -60,8 +60,8 @@ public final class CDPFluids {
         ResourceKey<Fluid> sourceKey = ResourceKey.create(Registries.FLUID, id);
         ResourceKey<Fluid> flowingKey = ResourceKey.create(Registries.FLUID, flowingId);
         FluidEntry entry = new FluidEntry();
-        entry.still = Registry.register(BuiltInRegistries.FLUID, sourceKey, new FlowableFluid.Still(entry));
-        entry.flowing = Registry.register(BuiltInRegistries.FLUID, flowingKey, new FlowableFluid.Flowing(entry));
+        entry.still = Registry.register(BuiltInRegistries.FLUID, sourceKey, entry.still);
+        entry.flowing = Registry.register(BuiltInRegistries.FLUID, flowingKey, entry.flowing);
         CDPFluidEntry<FlowableFluid> handle = new CDPFluidEntry<>(id, entry.still, entry.flowing, () -> entry.bucket, () -> entry.block);
         RegisteredFluid registeredFluid = new RegisteredFluid(entry, handle);
         INTERNAL.put(id, registeredFluid);

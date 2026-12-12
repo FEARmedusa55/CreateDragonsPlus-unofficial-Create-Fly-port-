@@ -18,7 +18,6 @@
 
 package plus.dragons.createdragonsplus.fluid;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,7 +35,6 @@ import plus.dragons.createdragonsplus.config.CDPConfig;
 import plus.dragons.createdragonsplus.registry.CDPFluids;
 
 public final class DragonBreathCauldronBlock extends AbstractCauldronBlock {
-    public static final MapCodec<DragonBreathCauldronBlock> CODEC = simpleCodec(DragonBreathCauldronBlock::new);
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 4);
     public static final int MIN_LEVEL = 1;
     public static final int MAX_LEVEL = 4;
@@ -45,11 +43,6 @@ public final class DragonBreathCauldronBlock extends AbstractCauldronBlock {
     public DragonBreathCauldronBlock(Properties properties) {
         super(properties, CDPCauldrons.DRAGON_BREATH);
         registerDefaultState(stateDefinition.any().setValue(LEVEL, MIN_LEVEL));
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractCauldronBlock> codec() {
-        return CODEC;
     }
 
     @Override

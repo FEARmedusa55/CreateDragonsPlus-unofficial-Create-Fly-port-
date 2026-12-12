@@ -81,7 +81,7 @@ public final class CDPBlocks {
         fluidHatch = register(
                 FLUID_HATCH_ID,
                 FluidHatchBlock::new,
-                BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected())
                         .mapColor(MapColor.COLOR_GRAY)
                         .noOcclusion());
     }

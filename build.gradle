@@ -91,8 +91,8 @@ dependencies {
     api "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     api("maven.modrinth:create-fly:${create_fly_version}") { transitive = false }
 
-    clientCompileOnly "maven.modrinth:jei:${jei_version}"
-    clientRuntimeOnly "maven.modrinth:jei:${jei_version}"
+    clientCompileOnly "maven.modrinth:jei:E9rh5OqA"
+    clientRuntimeOnly "maven.modrinth:jei:E9rh5OqA"
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'

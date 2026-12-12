@@ -18,7 +18,7 @@
 
 package plus.dragons.createdragonsplus.fluid.hatch;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.entity.FakePlayerHandler;
@@ -66,7 +66,6 @@ import plus.dragons.createdragonsplus.registry.CDPBlockEntities;
 
 public final class FluidHatchBlock extends HorizontalDirectionalBlock
         implements IBE<FluidHatchBlockEntity>, IWrenchable, ProperWaterloggedBlock {
-    public static final MapCodec<FluidHatchBlock> CODEC = simpleCodec(FluidHatchBlock::new);
 
     public FluidHatchBlock(Properties properties) {
         super(properties);
@@ -261,7 +260,7 @@ public final class FluidHatchBlock extends HorizontalDirectionalBlock
         if (consumedStack.isEmpty()) {
             player.setItemInHand(hand, result);
         } else {
-            player.getInventory().placeItemBackInInventory(result);
+            player.getInventory().placeItemBackInInventory(result, Prediction.SERVER_ONLY);
         }
     }
 
@@ -309,11 +308,6 @@ public final class FluidHatchBlock extends HorizontalDirectionalBlock
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     private record Transfer(long amount, boolean tankToItem) {}

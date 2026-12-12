@@ -22,18 +22,15 @@ import com.zurrtum.create.content.kinetics.mixer.MixingRecipe;
 import com.zurrtum.create.content.kinetics.mixer.PotionRecipe;
 import com.zurrtum.create.content.processing.recipe.HeatCondition;
 import com.zurrtum.create.foundation.fluid.FluidStackIngredient;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
+import com.zurrtum.create.content.processing.RecipeLoader;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import plus.dragons.createdragonsplus.CreateDragonsPlus;
 import plus.dragons.createdragonsplus.config.CDPConfig;
 import plus.dragons.createdragonsplus.fluid.FluidUnits;
@@ -41,27 +38,21 @@ import plus.dragons.createdragonsplus.registry.CDPFluids;
 
 @Mixin(PotionRecipe.class)
 public abstract class PotionRecipeMixin {
-    @Inject(method = "register", at = @At("TAIL"))
-    private static void createDragonsPlus$addFluidDragonBreathRecipes(
-            Map<Identifier, Recipe<?>> recipes, CallbackInfo callback) {
-        if (!CDPConfig.features().generateAutomaticBrewingRecipeForDragonBreathFluid.get()) {
-            return;
-        }
-        List<Map.Entry<Identifier, PotionRecipe>> originals = recipes.entrySet().stream()
-                .filter(entry -> entry.getValue() instanceof PotionRecipe)
-                .map(entry -> Map.entry(entry.getKey(), (PotionRecipe) entry.getValue()))
-                .filter(entry -> entry.getValue().ingredient().acceptsItem(Items.DRAGON_BREATH.builtInRegistryHolder()))
-                .sorted(Map.Entry.comparingByKey(Comparator.comparing(Identifier::toString)))
-                .toList();
-        List<Map.Entry<Identifier, Recipe<?>>> additions = new ArrayList<>();
-        for (Map.Entry<Identifier, PotionRecipe> entry : originals) {
-            PotionRecipe potion = entry.getValue();
+    /** Create Fly builds potion mixing recipes one at a time, so add the fluid variant alongside each. */
+    @ModifyArg(
+            method = "createFromBrewing",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcom/zurrtum/create/content/processing/RecipeLoader;addRecipe(Lnet/minecraft/resources/Identifier;Lnet/minecraft/world/item/crafting/Recipe;)V"),
+            index = 1)
+    private static Recipe<?> createDragonsPlus$addFluidDragonBreathRecipe(Identifier originalId, Recipe<?> recipe) {
+        if (CDPConfig.features().generateAutomaticBrewingRecipeForDragonBreathFluid.get()
+                && recipe instanceof PotionRecipe potion
+                && potion.ingredient().acceptsItem(Items.DRAGON_BREATH.builtInRegistryHolder())) {
             Identifier id = CreateDragonsPlus.id("potion_mixing/"
-                    + entry.getKey().getNamespace()
-                    + "/"
-                    + entry.getKey().getPath()
+                    + originalId.getPath()
                     + "_using_dragon_breath_fluid");
-            MixingRecipe replacement = new MixingRecipe(
+            RecipeLoader.addRecipe(id, new MixingRecipe(
                     100,
                     List.of(),
                     List.of(potion.result().copy()),
@@ -72,9 +63,8 @@ public abstract class PotionRecipeMixin {
                                     CDPFluids.DRAGON_BREATH.getSource(),
                                     DataComponentPatch.EMPTY,
                                     Math.toIntExact(FluidUnits.QUARTER_BUCKET))),
-                    List.of());
-            additions.add(Map.entry(id, replacement));
+                    List.of()));
         }
-        additions.forEach(entry -> recipes.put(entry.getKey(), entry.getValue()));
+        return recipe;
     }
 }
