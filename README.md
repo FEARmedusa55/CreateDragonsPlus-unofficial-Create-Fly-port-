@@ -9,6 +9,8 @@
 > - **Started from:** [MarbleGateKeeper/CreateDragonsPlus-Fly](https://github.com/MarbleGateKeeper/CreateDragonsPlus-Fly) (Minecraft 26.1.2), a port of [DragonsPlusMinecraft/CreateDragonsPlus](https://github.com/DragonsPlusMinecraft/CreateDragonsPlus)
 > - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; added the grouped Ponder cards from upstream 1.11.9, drawn without the cross-fade
 > - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
+> - **Art:** the original mod's. Some textures are copied or recoloured from Create's art, all from files older than Create's
+>   21 September 2025 license change. Create now reserves all rights to its assets.
 > - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
 > - **Modified:** December 2026
 
