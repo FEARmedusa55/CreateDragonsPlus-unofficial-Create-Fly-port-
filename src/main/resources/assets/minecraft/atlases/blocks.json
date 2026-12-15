@@ -2,25 +2,17 @@
   "sources": [
     {
       "type": "single",
-      "resource": "create_dragons_plus:fluid/dye_still"
-    },
-    {
-      "type": "single",
-      "resource": "create_dragons_plus:fluid/dye_flow"
-    },
-    {
-      "type": "single",
       "resource": "create_dragons_plus:fluid/dragon_breath_still"
-    },
-    {
-      "type": "single",
-      "resource": "create_dragons_plus:fluid/dragon_breath_flow"
     },
     {
       "type": "create_dragons_plus:overlay",
       "base": "create:block/package/rare_evan",
       "overlay": "create_dragons_plus:overlay/block/package/rare_marble_gate",
       "id": "create_dragons_plus:block/package/rare_marble_gate"
+    },
+    {
+      "type": "create_dragons_plus:recolour",
+      "manifest": "create_dragons_plus:recolour/blocks.json"
     }
   ]
 }

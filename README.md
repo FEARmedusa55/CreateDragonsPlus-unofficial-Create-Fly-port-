@@ -9,9 +9,9 @@
 > - **Started from:** [MarbleGateKeeper/CreateDragonsPlus-Fly](https://github.com/MarbleGateKeeper/CreateDragonsPlus-Fly) (Minecraft 26.1.2), a port of [DragonsPlusMinecraft/CreateDragonsPlus](https://github.com/DragonsPlusMinecraft/CreateDragonsPlus)
 > - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; added the grouped Ponder cards from upstream 1.11.9, drawn without the cross-fade
 > - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
-> - **Art:** the original mod's. The dragon breath bucket and the marble gate package are built when the game starts from Create Fly's
-> textures plus a small overlay, so those two files from Create are not in the jar. Still recoloured Create art from before
-> Create's 21 September 2025 license change: the dye bucket and the dye and dragon breath fluid textures.
+> - **Art:** the original mod's. Its textures that came from Create's art (the dragon breath bucket, the marble gate package, the dye bucket
+> and the dye and dragon breath fluids) are built when the game starts from Create Fly's own textures plus a colour map and a few
+> of our own pixels, so those files from Create are not in the jar.
 > - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
 > - **Modified:** December 2026
 

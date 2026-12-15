@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "create_dragons_plus:recolour",
+      "manifest": "create_dragons_plus:recolour/items.json"
+    }
+  ]
+}
