@@ -41,6 +41,7 @@ import plus.dragons.createdragonsplus.registry.CDPItems;
 public final class CreateDragonsPlusClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        plus.dragons.createdragonsplus.client.OverlaySpriteSource.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("create_dragons_plus", "overlay"));
         CDPPartialModels.register();
         BlazeClientHandler.register();
         CDPClientConfig.register();
